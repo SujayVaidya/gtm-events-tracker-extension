@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>GTM Events</title>
+  <style>
+    :root {
+      --bg-top: #fff8ec;
+      --bg-bottom: #e7f3ff;
+      --card-bg: rgba(255, 255, 255, 0.86);
+      --card-border: #d4e4f5;
+      --title: #14314b;
+      --muted: #4f6a83;
+      --accent: #0078d4;
+      --accent-strong: #005ea6;
+      --danger: #ba2d2d;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Bahnschrift, "Trebuchet MS", Verdana, sans-serif;
+      margin: 0;
+      padding: 12px;
+      width: 420px;
+      max-height: 600px;
+      overflow-y: hidden;
+      color: var(--title);
+      background:
+        radial-gradient(circle at 20% 0%, rgba(255, 186, 101, 0.28), transparent 42%),
+        radial-gradient(circle at 100% 0%, rgba(62, 162, 255, 0.22), transparent 45%),
+        linear-gradient(180deg, var(--bg-top), var(--bg-bottom));
+    }
+
+    .panel {
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      background: var(--card-bg);
+      backdrop-filter: blur(3px);
+      box-shadow: 0 10px 24px rgba(7, 43, 76, 0.12);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      max-height: calc(600px - 24px);
+    }
+
+    .header {
+      margin-bottom: 10px;
+      flex-shrink: 0;
+    }
+
+    h3 {
+      margin: 0;
+      font-size: 18px;
+      letter-spacing: 0.2px;
+    }
+
+    .subtitle {
+      margin: 2px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-shrink: 0;
+    }
+
+    .settings {
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    #badgeColor {
+      width: 34px;
+      height: 24px;
+      border: 1px solid var(--card-border);
+      border-radius: 6px;
+      padding: 0;
+      background: #ffffff;
+      cursor: pointer;
+    }
+
+    button {
+      border: 0;
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-weight: 700;
+      font-size: 12px;
+      cursor: pointer;
+      color: #ffffff;
+      background: var(--accent);
+      transition: transform 120ms ease, background-color 120ms ease;
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+      background: var(--accent-strong);
+    }
+
+    #clear {
+      background: var(--danger);
+    }
+
+    #clear:hover {
+      background: #8f1c1c;
+    }
+
+    #events {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      overflow-y: auto;
+      flex: 1;
+      padding-right: 2px;
+    }
+
+    .event {
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      padding: 10px;
+      background: #ffffff;
+    }
+
+    .title {
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .event-meta {
+      color: var(--muted);
+      font-size: 11px;
+      margin-bottom: 6px;
+      font-family: Consolas, "Courier New", monospace;
+    }
+
+    pre {
+      white-space: pre-wrap;
+      font-size: 11px;
+      line-height: 1.35;
+      background: #f4f8fc;
+      border: 1px solid #dce8f4;
+      padding: 8px;
+      border-radius: 5px;
+      max-height: 200px;
+      overflow-y: auto;
+      margin: 0;
+      font-family: Consolas, "Courier New", monospace;
+    }
+
+    .empty-state {
+      border: 1px dashed #9bb7cf;
+      background: #f8fbff;
+      color: var(--muted);
+      border-radius: 10px;
+      padding: 12px;
+      text-align: center;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="panel">
+    <div class="header">
+      <h3>SV's GTM Event Tracker</h3>
+      <p class="subtitle">Newest events appear first</p>
+    </div>
+
+    <div class="actions">
+      <button id="refresh">Refresh</button>
+      <button id="export">Export CSV</button>
+      <button id="clear">Clear</button>
+    </div>
+
+    <div class="settings">
+      <span>Badge color</span>
+      <input type="color" id="badgeColor" value="#d93025" aria-label="Badge color" />
+    </div>
+
+    <div id="events"></div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
