@@ -171,7 +171,22 @@ async function syncBadgeWithStoredEvents() {
 
 // merge all arguments into one clean object
 function normalizeEvent(args) {
-  const normalizedArgs = toArgumentArray(args);
+  let normalizedArgs = toArgumentArray(args);
+
+  // gtag pushes often arrive as a single nested array/arguments payload.
+  // Unwrap one level so commands like ["event", "purchase", {...}] parse correctly.
+  if (normalizedArgs.length === 1) {
+    const first = normalizedArgs[0];
+
+    if (Array.isArray(first)) {
+      normalizedArgs = first;
+    } else if (isPlainObject(first)) {
+      const nested = toArgumentArray(first);
+      if (nested.length) {
+        normalizedArgs = nested;
+      }
+    }
+  }
 
   if (!normalizedArgs.length) {
     return {};

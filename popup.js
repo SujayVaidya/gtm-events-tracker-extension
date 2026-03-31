@@ -66,9 +66,10 @@ function isTrackedBusinessEvent(event) {
   return true;
 }
 
-function getTrackedEvents(events) {
+function getDisplayEvents(events) {
   return events
     .map(normalizeEventForView)
+    .filter(event => event !== null)
     .filter(isTrackedBusinessEvent);
 }
 
@@ -94,11 +95,11 @@ function getEventTitle(event, index) {
 
 // render all event data
 function renderEvents(events) {
-  const trackedEvents = getTrackedEvents(events);
+  const displayEvents = getDisplayEvents(events);
 
   eventsContainer.innerHTML = "";
 
-  if (!trackedEvents.length) {
+  if (!displayEvents.length) {
     const emptyState = document.createElement("div");
     emptyState.className = "empty-state";
     emptyState.textContent = "No business events captured yet.";
@@ -106,7 +107,7 @@ function renderEvents(events) {
     return;
   }
 
-  trackedEvents.forEach((event, index) => {
+  displayEvents.forEach((event, index) => {
     const wrapper = document.createElement("div");
     wrapper.className = "event";
 
@@ -154,7 +155,9 @@ chrome.runtime.onMessage.addListener((message) => {
 
 // convert to CSV
 function convertToCSV(events) {
-  const trackedEvents = getTrackedEvents(events);
+  const trackedEvents = events
+    .map(normalizeEventForView)
+    .filter(isTrackedBusinessEvent);
 
   if (!trackedEvents.length) return "";
 
